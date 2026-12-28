@@ -2,11 +2,11 @@ FROM node:22.24.0 AS base
 
 WORKDIR /app
 
-COPY package.json ./
+COPY package.json package-lock.json ./
 
 FROM base AS dependencies
 
-RUN npm install --omit=dev
+RUN npm ci --omit=dev
 
 FROM dependencies AS runtime
 
